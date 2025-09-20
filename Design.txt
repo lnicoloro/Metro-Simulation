@@ -1,0 +1,131 @@
+Train: array of destination stations that are passenger queues
+Stations: an array of Stations that are passenger queues
+Question about make file (rm)
+
+Circular buffer not necessary, (if mm -> index >= size -> index = 0)
+
+Initiliaztion:
+
+    List of Passengers: [1, 0->3] [2, 1->3] [3, 1->2] [4, 0->2] [5, 2->0]
+    List of Stations: 0  Heath Street
+                      1  Back of the Hill
+                      2  Riverway
+                      3  Mission Park
+
+    Enqueue to add passengers to Stations:
+                                Station 0: [1, 0->3] [4, 0->2]
+                                Station 1: [2, 1->3] [3, 1->2]
+                                Station 2: [5, 2->0]
+                                Station 3:
+                    
+                    List that contains passenger queues??
+                    Stations = [([1, 0->3] [4, 0->2]), ([2, 1->3] [3, 1->2]), ([5, 2->0]), ()]
+
+    Train is list of empty passenger queues (one for each station):
+                                Train = [(), (), (), ()]
+
+    Output:
+            Passengers on the train: {}
+            TRAIN: [0] Heath Street {}
+                   [1] Back of the Hill {}
+                   [2] Riverway {}
+                   [3] Mission Park {}
+
+What happens between?? Print the output with no passengers, then enque the passengers to the respective station
+
+Train at Station 0:
+                    Stations = [(), ([2, 1->3] [3, 1->2]), ([5, 2->0]), ()]
+
+                    Dequeue passenger from Station 0, then add to Train in ascending order(repeat for each person at a station)
+
+                    Train = [(), (), ([4, 0->2]), ([1, 0->3])]
+
+    Output:
+            Passengers on the train: {[4, 0->2] [1, 0->3]}
+            TRAIN: [0] Heath Street {}
+                   [1] Back of the Hill {[2, 1->3] [3, 1->2]}
+                   [2] Riverway {[5, 2->0]}
+                   [3] Mission Park {}
+
+MM
+Train at Station 1:
+                    Stations = [(), (), ([5, 2->0]), ()]
+
+                    Dequeue passenger from Station 1, then enqueue to Train for destination station (repeat for each person at a station)
+
+                    Train = [(), (), ([4, 0->2] [3, 1->2]) ([1, 0->3] [2, 1->3])]
+
+            Output:
+            Passengers on the train: {[4, 0->2] [1, 0->3] [2, 1->3] [3, 1->2]}
+                   [0] Heath Street {}
+            TRAIN: [1] Back of the Hill {}
+                   [2] Riverway {[5, 2->0]}
+                   [3] Mission Park {}
+
+MM
+Train at Station 2:
+                    First deque passengers at train[2]
+                    Train = [(), (), (), ([1, 0->3] [2, 1->3])]
+            Output: "Passenger 4 left train at Riverway"
+                            "Passenger 3 left train at Riverway"
+                            Need to be in ID order or train order???
+
+                    Then dequeue passenger from Station 1, then enqueue to Train for destination station (repeat for each person at a station)
+                    Stations = [(), (), (), ()]
+
+                    Train = [([5, 2->0]), (), (), ([1, 0->3] [2, 1->3])]
+
+            Output:
+            Passengers on the train: {[1, 0->3] [2, 1->3] [5, 2->0]}
+                   [0] Heath Street {}
+                   [1] Back of the Hill {}
+            TRAIN: [2] Riverway {}
+                   [3] Mission Park {}
+
+MM
+Train at Station 3:
+                    First dequeue passengers at train[3]
+                    Train = [([5, 2->0]), (), (), ()]
+            Output: "Passenger 1 left train at Mission Park"
+                            "Passenger 2 left train at Mission Park"
+
+                    Check if any passengers at station 3
+                    Stations = [(), (), (), ()]
+
+                    Train = [([5, 2->0]), (), (), ()]
+
+         Output:
+            Passengers on the train: {[5, 2->0]}
+                   [0] Heath Street {}
+                   [1] Back of the Hill {}
+                   [2] Riverway {}
+            TRAIN: [3] Mission Park {}
+
+MM
+Train at Station 0:
+                    First remove passengers from train: (not sure best way to do this???)
+                    Train = [(), (), (), ()]
+            Output: "Passenger 5 left train at Heath Street"
+
+                    Check if any passengers at station 0? Maybe not necessary
+                    Stations = [(), (), (), ()]
+
+                    Train = [(), (), (), ()]
+
+            Output:
+            Passengers on the train: {}
+            TRAIN: [0] Heath Street {}
+                   [1] Back of the Hill {}
+                   [2] Riverway {}
+                   [3] Mission Park {}
+
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+User runs ./MetroSim with stations list file
+        commands file may be inclduded
+
+Initialize list of stations
+
+Print simulation after each commands
+Print Passengers leaving the train to specified files
+        ./ MetroSim stations . txt output . txt commands . txt > stdout . txt

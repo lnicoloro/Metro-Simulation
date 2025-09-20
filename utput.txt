@@ -1,0 +1,9 @@
+Passenger 1 left train at station Back of the Hill
+Passenger 4 left train at station Riverway
+Passenger 3 left train at station Mission Park
+Passenger 2 left train at station Fenwood Rd
+Passenger 7 left train at station Fenwood Rd
+Passenger 8 left train at station Heath St
+Passenger 6 left train at station Back of the Hill
+Passenger 5 left train at station Riverway
+Passenger 9 left train at station Mission Park

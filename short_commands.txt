@@ -1,0 +1,19 @@
+p 0 1
+p 0 4
+p 0 3
+p 1 2
+p 3 2
+p 4 1
+p 2 4
+m m
+m m
+m m
+p 4 0
+p 2 3
+m m
+m m
+m m
+m m
+m m
+m m
+m m

@@ -1,0 +1,168 @@
+/**********************************************************
+* Project 1: Metro Simulator
+* CS 15
+* README
+* Louis Nicoloro
+*********************************************************/
+
+Compile/run:
+     - Compile using
+            make MetroSim
+     - run executable with
+            ./MetroSim stationsFile passFile [commands]
+
+
+Program Purpose:
+The purpose of this program is to simulate the Green Line. Passengers can be
+added to the simulation and the "train" can be moved to the next stop via 
+commands. Passengers are stored in queues and will be dequeued from the 
+station and enqueued to the train or dequeued from the station and removed 
+from the simulation depending on the command. The program is able to accept
+input from either a txt file containing commands or will prompt the user for
+a command via the command line. When the user inputs the command "m f", or if
+there are no more command lines in the provided file, the program will end.
+
+Acknowledgements: 
+I referenced cplusplus.com for help with using vectors and reading/writing to
+files. I also recieved guidance from Umair and Chris on general program design.
+I utilized code from previous homeworks to help me build the PassengerQueue
+and generate ideas for the unit tests. For the unit tests I got the idea to 
+a friend class from cplusplus.com and got addition information from
+geeksforgeeks.org
+
+
+Files: 
+
+main.cpp:
+     Implimentation of the main function for the program. The function
+     initializes the MetroSim class opens the provided output and stations
+     files and commands file if provided. If a command file is provided, 
+     parse_commands will open and read from that file, otherwie it will take 
+     cin as the input.
+
+     [NOTE: I had previously implemented main to check if input was from a file
+     or from cin (&input == &cin), this prevented "Command? " being printed to
+     the command line prompting the user for input. I thought this was a
+     cleaner implimentation]
+
+     Depending on the command, simulationPrint, addToStation, and metroMove, 
+     methods of the MetroSim class, as well as parse_passenger will be called. 
+     The parse_passenger function will input from the command to create a 
+     passenger structure.
+
+MetroSim.cpp:
+     Implimentation of the MetroSim class. Capabilities include: adding
+     station names to a list, dequeueing passengers from a station onto the
+     respective train car, enqueueing passengers to the respective station, 
+     dequequeing passengers from the train, moving the train from one station
+     to the next, printing out the state of the simulation, and reading a file
+     (by line) containing station names to the station_names and stations
+     vector.
+
+MetroSim.h:
+     Interface of the MetroSim class. Keeps the train, stations, and
+     station_names vectors private to prevent client access. Also keeps the
+     removeFromTrain, addStation, and addToTrain methods private as the client
+     does not requite direct access and they will be implimented in other
+     methods that more directly relate to the input commands.
+
+Passenger.cpp
+     Implimentation of printing Passenger struct. 
+
+Passenger.h
+     Interface for the Passenger struct, each Passenger struct has an int that
+     corresponds to their id, from (arrivalStation), and to (departureStation).
+
+PassengerQueue.cpp
+     Implimentation of the PassengerQueue (PQ) class. Utilizes a vector to
+     store passenger structs. Capabilities include: getting the size of a PQ,
+     printing a PQ, enqueueing and dequeueing from the PQ, and getting the 
+     passenger struct at the front of the PQ.
+
+PassengerQueue.h
+     Interface of the PassengerQueue class. Method queue is kept private to
+     stop the client (MetroSim) from adding or removing passengers from the 
+     incorect index. All other methods are public for use by MetroSim.
+
+short_commands.txt
+     Text file with a shortened list of commands for the simulation.
+
+short_stations.txt
+     Text file with a shortened list of stations for the simulation.
+
+unit_tests.cpp
+     Implimentation of unit tests for the Passenger struct, PQ class and
+     MetroSim class. Each unit test function is straightforward, however a
+     friend class was used to test the MetroSim class as some of the functions
+     and members were set to private.
+
+output.txt
+     Text file that contains the text output from MetroSim being run.
+
+stations.txt:
+     An example file containing a list of stations.
+
+test_commands.txt:
+     Sample list of commands that you could give to the simulator
+
+the_metroSim:
+     reference implementation for students to see how 
+
+
+Data Structures:
+The data structures used included vectors but focused on queues. The train and
+station were implimented as vectors that stored PassengerQueues (PQ). Storing
+the PQ this way allowed for easier access to specified indicies. This was
+important for queueing and dequeueing passengers to the correct train car and
+station. Queues were used to store the Passenger structs to simulate real life
+people queueing for a train, FIFO is only fair. Using a queue structure meant
+that passengeres would be removed from the front of the queue and added to the
+back of the queue. This also helps with abstraction, preventing the client from
+adding a passenger to a random index and breaking the queue. 
+
+As the base of my queue structure I used a std::vector which is very similar to
+an arraylist. This is not ideal for a queue, as you will only be accessing the
+front of the queue and adding to the back of the queue, and never a random 
+index in the queue. A std::list would have been a more efficient choice for the
+queue as removing elements from the front and adding elements to the back are
+much easier in a linked list rather than in an array list (in array list you 
+may need to copy the entire list for those actions). I chose std::vector over
+std::list as I have more experience with std::vector and thought that may make
+the process slightly easier for myself.
+
+
+Testing:
+
+I tested the MetroSim and PassengerQueue classes during each step of
+implimentation using unit test. I kept all methods of the classes public for
+ease of testing and after switched the applicable ones to private. To make the
+unit_test.cpp code cleaner I utilized a friend class of MetroSim to be able to
+test the private members and functions without changing them to public. I also 
+used diff to compare results from my program with the demo one. I rewrote the 
+short_commands.txt and short_stations.txt files to test for various edge cases
+like there being no "m f" command. I also tested for error messages by 
+supplying incorrect file names or the incorrect number of file names.
+
+Part that you found most difficult:
+
+I believe the hardest part was retaining the many requirements for the project
+I found that I would either miss or forget about specs and occasionally need to
+rewite some functions. With the larger amount of freedom of this project there
+were times when the design spec had stricter guidlines on somethings and being 
+looser with others. I think this is just because this is the first larger 
+project and I believe it is something I will soon get used to.
+
+But i did have some later implementations that were not as clean as they could
+have been, like checking if there was a command file before running the rest of
+the main function so that I would not print out the empty station before 
+catching the error.
+
+I will say that given the freedom permitted by this project I find it strange
+that it was a requirement to have the program print "Command? " to cout even
+if commands were from a file. I personally found it harder to impliment 
+(although that is likely due to me missing it and having to rewrite some code
+to fix my mistake).
+
+Time Spent: 
+Maybe around 20 to 25 hours 
+(I did not keep track of time working on this project very well)
